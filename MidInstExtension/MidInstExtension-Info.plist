@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>PianoKeys</string>
+	<string>MidInst</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -28,13 +28,13 @@
 			<array>
 				<dict>
 					<key>description</key>
-					<string>PianoKeys</string>
+					<string>MidInst</string>
 					<key>factoryFunction</key>
 					<string>$(PRODUCT_MODULE_NAME).AudioUnitViewController</string>
 					<key>manufacturer</key>
 					<string>Mdst</string>
 					<key>name</key>
-					<string>MidiSuite: PianoKeys</string>
+					<string>MidiSuite: MidInst</string>
 					<key>subtype</key>
 					<string>Pnky</string>
 					<key>type</key>

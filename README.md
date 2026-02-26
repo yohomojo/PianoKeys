@@ -1,4 +1,4 @@
-# PianoKeys
+# MidInst
 
 An AUv3 instrument plugin for macOS that receives a MIDI stream and plays notes with a piano sound using additive synthesis.
 
@@ -26,17 +26,17 @@ Part of the **MidiSuite** collection.
 ```bash
 brew install xcodegen   # if not already installed
 xcodegen generate
-open PianoKeys.xcodeproj
+open MidInst.xcodeproj
 ```
 
-Build and run the **PianoKeys** scheme. macOS registers the extension automatically; it then appears in any AUv3 host (Logic Pro, GarageBand, AUM, etc.) under the **Instrument** category as **MidiSuite: PianoKeys**.
+Build and run the **MidInst** scheme. macOS registers the extension automatically; it then appears in any AUv3 host (Logic Pro, GarageBand, AUM, etc.) under the **Instrument** category as **MidiSuite: MidInst**.
 
 ## Project Structure
 
 ```
-PianoKeys/                        Host app wrapper (required by macOS)
-PianoKeysExtension/
-  PianoKeysAudioUnit.swift        Synthesis engine + MIDI handling
+MidInst/                        Host app wrapper (required by macOS)
+MidInstExtension/
+  MidInstAudioUnit.swift        Synthesis engine + MIDI handling
   AudioUnitViewController.swift   AUv3 factory + SwiftUI UI
 project.yml                       xcodegen spec
 ```

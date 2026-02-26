@@ -1,4 +1,4 @@
-name: PianoKeys
+name: MidInst
 
 options:
   bundleIdPrefix: com.midisuite
@@ -14,48 +14,52 @@ settings:
     ALWAYS_SEARCH_USER_PATHS: NO
     CLANG_ENABLE_MODULES: YES
     CLANG_ENABLE_OBJC_ARC: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    PROVISIONING_PROFILE_SPECIFIER: ""
 
 targets:
 
   # ── Host app (required wrapper to distribute the extension) ──────────────
-  PianoKeys:
+  MidInst:
     type: application
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: PianoKeys
+      - path: MidInst
         excludes:
           - "**/*.plist"
           - "**/*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.midisuite.PianoKeys
-        INFOPLIST_FILE: PianoKeys/Info.plist
-        CODE_SIGN_ENTITLEMENTS: PianoKeys/PianoKeys.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.midisuite.MidInst
+        INFOPLIST_FILE: MidInst/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MidInst/MidInst.entitlements
         GENERATE_INFOPLIST_FILE: NO
         CURRENT_PROJECT_VERSION: 1
         MARKETING_VERSION: "1.0"
         SWIFT_EMIT_LOC_STRINGS: YES
     dependencies:
-      - target: PianoKeysExtension
+      - target: MidInstExtension
         embed: true
         codeSign: true
 
   # ── AUv3 Instrument extension ─────────────────────────────────────────────
-  PianoKeysExtension:
+  MidInstExtension:
     type: app-extension
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: PianoKeysExtension
+      - path: MidInstExtension
         excludes:
           - "**/*.plist"
           - "**/*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.midisuite.PianoKeys.PianoKeysExtension
-        INFOPLIST_FILE: PianoKeysExtension/PianoKeysExtension-Info.plist
-        CODE_SIGN_ENTITLEMENTS: PianoKeysExtension/PianoKeysExtension.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.midisuite.MidInst.MidInstExtension
+        INFOPLIST_FILE: MidInstExtension/MidInstExtension-Info.plist
+        CODE_SIGN_ENTITLEMENTS: MidInstExtension/MidInstExtension.entitlements
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES
         CURRENT_PROJECT_VERSION: 1
@@ -65,3 +69,13 @@ targets:
       - sdk: AudioToolbox.framework
       - sdk: AVFoundation.framework
       - sdk: CoreAudioKit.framework
+
+schemes:
+  MidInst:
+    build:
+      targets:
+        MidInst: all
+    run:
+      config: Debug
+    archive:
+      config: Release

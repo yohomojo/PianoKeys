@@ -7,7 +7,7 @@ struct ContentView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
 
-            Text("PianoKeys")
+            Text("MidInst")
                 .font(.title.bold())
 
             Text("Load this plugin in any AUv3 host\nunder the Instrument category.")
